@@ -1,0 +1,70 @@
+*{box-sizing:border-box}body,p,h1,h2,figure{margin:0}
+:root{--paper:#ffebcf;--gold:#f6c489;--muted:#c5b1b0;--bg:#100e19;--hair:#fbca8638;color-scheme:dark}
+body{min-height:100svh;background:radial-gradient(ellipse at 25% 20%,#3a2134 0,transparent 49%),var(--bg);color:var(--paper);font:16px/1.62 "Segoe UI","Microsoft YaHei","Hiragino Kaku Gothic ProN",sans-serif}
+button,summary{color:inherit;cursor:pointer}
+button{font:inherit;padding:0;background:none;border:0}
+button:hover,summary:hover{color:#fff}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,main,footer{max-width:1100px;margin:auto;width:88%}
+header,.brand,nav,.primary,.legend,.note,.credit{display:flex;align-items:center}
+header{justify-content:space-between;height:78px;border-bottom:1px solid var(--hair)}
+.brand,nav,.legend,.issue,.sub,.primary,.note span,summary{letter-spacing:.12em;text-transform:uppercase;font-weight:600;font-size:12px}
+.brand,.primary{gap:12px}.brand svg{width:28px;color:var(--gold)}nav{gap:20px;font-size:13px}
+nav button{color:var(--muted);padding:7px 0;min-width:30px;border-bottom:1px solid transparent}
+nav button[aria-pressed=true]{color:var(--gold);border-bottom-color:currentColor}
+main{display:grid;align-items:center;justify-content:center;grid-template-columns:auto minmax(330px,444px);gap:clamp(46px,7vw,110px);padding:6vh 0 7vh}
+figure{position:relative;outline:1px solid #edc48587;outline-offset:6px;box-shadow:0 30px 76px #060410ad}
+#frame{position:relative;width:min(40vw,45svh,462px);min-width:282px;aspect-ratio:9/16;background:#161021}
+video{display:block;width:100%;height:100%}
+#captions{pointer-events:none;white-space:pre-line;text-align:center;position:absolute;top:69%;width:100%;font-size:clamp(16px,2.4vw,24px);font-weight:bold;color:white;text-shadow:0 1px 3px black,1px 1px 4px black}
+video::cue{background-color:#090912c2;color:#fff9ee;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:bold;font-size:1em;line-height:1.5;text-shadow:0 1px 1px black}
+figure::before,figure::after{content:"";position:absolute;width:19%;height:10%;pointer-events:none}
+figure::before{top:-7px;left:-7px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}
+figure::after{bottom:-7px;right:-7px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.issue,.legend,.note span,summary{color:var(--gold)}
+.issue{display:flex;gap:14px;align-items:center;font-size:12px}
+.issue:before{content:"";height:1px;width:43px;background:var(--gold)}
+h1{font:normal clamp(56px,6.7vw,90px)/1.24 Georgia,"Songti SC","STSong","SimSun","Yu Mincho",serif;letter-spacing:.025em;margin:14px 0}
+:lang(en) h1{letter-spacing:-.045em}
+.sub{color:var(--muted);font-size:12px}
+.hook{font:normal 22px/1.64 Georgia,"Songti SC",SimSun,"Yu Mincho",serif;color:#fff3de;margin:28px 0 25px;white-space:pre-line}
+:lang(en) .hook{font-style:italic;line-height:1.44;font-size:24px}
+.primary{background:var(--gold);color:#190d14;padding:13px 22px;border-radius:2px;font-size:13px}
+.primary:hover{background:#ffdca6;color:#240d0c}.primary svg{width:15px;height:15px;fill:currentColor}
+section{margin-top:38px;border-top:1px solid var(--hair);padding-top:22px}
+.legend,.credit{justify-content:space-between}
+h2{font-size:12px;font-weight:600}
+output,.note span{font:13px/1.7 Consolas,monospace}
+#strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0 12px}
+#strip button{aspect-ratio:7/9;display:block;background:#29192b url(shots.jpg) no-repeat 0 0/1000% 100%;opacity:.55}
+#strip button:hover{opacity:1}
+#strip button[aria-current=true]{outline:2px solid var(--gold);outline-offset:0;opacity:1}
+.note{align-items:baseline;gap:12px;color:#e6d1c6;font-size:14px;min-height:54px}
+footer{border-top:1px solid var(--hair)}
+details{padding:20px 0}
+summary{font-size:14px}
+#script{padding:12px 0 8px}
+#script button{display:grid;grid-template-columns:58px 90px 1fr;text-align:left;width:100%;align-items:baseline;padding:10px 0;border-bottom:1px solid #fff1}
+#script button:hover {background-color:#ffffff06}
+#script button span:first-child{color:var(--gold);font:14px Consolas,monospace}
+#script button span:nth-child(2){color:var(--muted);font-size:14px}
+.credit{gap:24px;align-items:start;border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);font-size:13px}
+.credit p:first-child{max-width:590px}
+@media(max-width:800px){
+ header,main,footer{width:91%}header{height:57px}.brand{font-size:11px;gap:7px}.brand svg{width:22px}nav{gap:13px;font-size:12px}
+ main{display:flex;flex-direction:column;padding:22px 0 14px;gap:21px}
+ article{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+ #frame{width:min(83vw,40vh);width:min(83vw,40svh);min-width:0}
+ .primary{order:-1;margin-bottom:23px;font-size:12px;padding:10px 21px}
+ h1{font-size:49px;margin:8px 0}.sub{font-size:11px}.issue:after{content:"";width:43px;height:1px;background:var(--gold)}
+ .hook,:lang(en) .hook{font-size:19px;margin:17px 0}
+ section{margin-top:9px;width:100%;max-width:476px}.note{text-align:left}
+ .credit{display:block}.credit p+p{margin-top:9px}
+ #script button{grid-template-columns:49px 67px 1fr;font-size:15px}
+}
+@media(max-height:550px) and (min-width:640px){
+ header{height:45px}main{display:grid;grid-template-columns:auto minmax(270px,380px);gap:36px;padding:24px 0}
+ #frame{width:44svh;min-width:193px}article{display:block;text-align:left}
+ h1{font-size:45px;margin:2px 0}.hook,:lang(en) .hook{font-size:17px;margin:10px 0}.primary{padding:7px 11px;margin:0}
+ section{margin-top:16px;padding-top:11px}.issue:after{display:none}
+}
